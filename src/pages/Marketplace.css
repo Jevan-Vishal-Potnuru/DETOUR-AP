@@ -1,0 +1,649 @@
+
+/* =====================================
+   DETOUR LOCAL TREASURES MARKETPLACE
+===================================== */
+
+.marketplace-page {
+  min-height: 100vh;
+  padding: 65px 8%;
+  background: #faf9f5;
+  color: #294a38;
+}
+
+/* HERO */
+
+.marketplace-hero {
+  max-width: 850px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.marketplace-eyebrow {
+  color: #ae8049;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.marketplace-hero h1 {
+  margin: 17px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 5vw, 56px);
+  line-height: 1.2;
+}
+
+.marketplace-hero h1 span {
+  color: #ae8049;
+  font-style: italic;
+}
+
+.marketplace-hero > p {
+  max-width: 620px;
+  margin: auto;
+  color: #777e73;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.marketplace-hero-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 22px;
+  color: #ae8049;
+  font-size: 11px;
+}
+
+/* SECTION HEADING */
+
+.marketplace-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.marketplace-heading h2 {
+  margin-top: 8px;
+  font-family: 'Playfair Display', serif;
+  font-size: 31px;
+}
+
+.marketplace-count {
+  color: #85887e;
+  font-size: 11px;
+}
+
+/* SEARCH */
+
+.marketplace-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 0 16px;
+  border: 1px solid #e4e3d9;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #7e887b;
+}
+
+.marketplace-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #294a38;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.marketplace-search button {
+  display: flex;
+  border: none;
+  background: transparent;
+  color: #7e887b;
+  cursor: pointer;
+}
+
+/* CATEGORIES */
+
+.marketplace-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 27px;
+}
+
+.marketplace-categories button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: 1px solid #e4e3d9;
+  border-radius: 25px;
+  background: #ffffff;
+  color: #687466;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.marketplace-categories button:hover,
+.marketplace-categories button.active {
+  border-color: #294a38;
+  background: #294a38;
+  color: #ffffff;
+}
+
+/* PRODUCT GRID */
+
+.marketplace-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 23px;
+}
+
+.treasure-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e8e6dc;
+  border-radius: 9px;
+  background: #ffffff;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.treasure-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 25px #294a3812;
+}
+
+.treasure-image-wrap {
+  position: relative;
+  height: 245px;
+  overflow: hidden;
+  background: #e8e9df;
+}
+
+.treasure-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+
+.treasure-card:hover .treasure-image {
+  transform: scale(1.04);
+}
+
+.treasure-tag {
+  position: absolute;
+  bottom: 13px;
+  left: 13px;
+  padding: 7px 10px;
+  border-radius: 3px;
+  background: #ffffffed;
+  color: #294a38;
+  font-size: 9px;
+}
+
+.treasure-save {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffffed;
+  color: #294a38;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.treasure-save.saved {
+  color: #a54d45;
+}
+
+/* PRODUCT INFORMATION */
+
+.treasure-info {
+  padding: 18px;
+}
+
+.treasure-category {
+  color: #ae8049;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.treasure-info h3 {
+  margin: 8px 0 13px;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.treasure-artisan,
+.treasure-location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 9px;
+  color: #777e73;
+  font-size: 10px;
+}
+
+.treasure-artisan svg,
+.treasure-location svg {
+  flex-shrink: 0;
+  color: #ae8049;
+}
+
+.treasure-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid #eeede6;
+}
+
+.treasure-card-bottom strong {
+  font-size: 17px;
+}
+
+.treasure-card-bottom button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 4px;
+  background: #294a38;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.treasure-card-bottom button:hover {
+  background: #3b624b;
+}
+
+/* EMPTY STATE */
+
+.marketplace-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 55px 20px;
+  border: 1px solid #e7e5dc;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #858b80;
+  text-align: center;
+}
+
+.marketplace-empty h3 {
+  color: #294a38;
+  font-family: 'Playfair Display', serif;
+}
+
+.marketplace-empty p {
+  font-size: 12px;
+}
+
+.marketplace-empty button {
+  padding: 9px 15px;
+  border: none;
+  border-radius: 4px;
+  background: #294a38;
+  color: white;
+  cursor: pointer;
+}
+
+/* ARTISAN BANNER */
+
+.artisan-banner {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  margin-top: 65px;
+  padding: 35px;
+  border-radius: 9px;
+  background: #f0eee5;
+}
+
+.artisan-banner-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e2e7dc;
+  color: #315d45;
+}
+
+.artisan-banner h2 {
+  margin: 8px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+}
+
+.artisan-banner p {
+  color: #777e73;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* MODALS */
+
+.marketplace-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 25px;
+  background: #17251dcc;
+  backdrop-filter: blur(4px);
+}
+
+.treasure-modal,
+.enquiry-modal {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #294a38;
+  box-shadow: 0 20px 70px #00000030;
+}
+
+.treasure-modal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.treasure-modal > img {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+}
+
+.treasure-modal-info {
+  align-self: center;
+  padding: 30px;
+}
+
+.treasure-modal-info h2 {
+  margin: 10px 0 15px;
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+}
+
+.treasure-modal-artisan,
+.treasure-modal-location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+  color: #777e73;
+  font-size: 11px;
+}
+
+.treasure-modal-artisan svg,
+.treasure-modal-location svg {
+  color: #ae8049;
+}
+
+.treasure-modal-description {
+  margin: 20px 0;
+  color: #777e73;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.treasure-modal-price {
+  display: block;
+  margin-bottom: 18px;
+  font-size: 22px;
+}
+
+.marketplace-close {
+  position: absolute;
+  z-index: 2;
+  top: 13px;
+  right: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #f0f0e9;
+  color: #294a38;
+  cursor: pointer;
+}
+
+.artisan-enquiry-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 5px;
+  background: #294a38;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.artisan-enquiry-button:hover {
+  background: #3b624b;
+}
+
+.marketplace-demo-note {
+  display: block;
+  margin-top: 12px;
+  color: #92948a;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+/* ENQUIRY */
+
+.enquiry-modal {
+  max-width: 460px;
+  padding: 35px;
+}
+
+.enquiry-modal h2 {
+  margin: 10px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+}
+
+.enquiry-product-name {
+  margin: 12px 0 22px;
+  color: #ae8049;
+  font-size: 11px;
+}
+
+.enquiry-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.enquiry-modal label {
+  margin-top: 8px;
+  color: #536453;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.enquiry-modal input,
+.enquiry-modal textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e3e2d9;
+  border-radius: 5px;
+  outline: none;
+  background: #faf9f5;
+  color: #294a38;
+  font-family: inherit;
+  font-size: 12px;
+  resize: vertical;
+}
+
+.enquiry-modal input:focus,
+.enquiry-modal textarea:focus {
+  border-color: #78927a;
+}
+
+.enquiry-modal form button {
+  margin-top: 12px;
+}
+
+.enquiry-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  padding: 20px 5px;
+  text-align: center;
+}
+
+.enquiry-success > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #e9f0e7;
+  color: #315d45;
+}
+
+.enquiry-success h2 {
+  margin: 0;
+}
+
+.enquiry-success p,
+.enquiry-success small {
+  color: #777e73;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.enquiry-success button {
+  margin-top: 10px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 5px;
+  background: #294a38;
+  color: white;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .marketplace-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .marketplace-page {
+    padding: 45px 5%;
+  }
+
+  .marketplace-heading h2 {
+    font-size: 25px;
+  }
+
+  .marketplace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .treasure-image-wrap {
+    height: 260px;
+  }
+
+  .artisan-banner {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 25px;
+  }
+
+  .artisan-banner h2 {
+    font-size: 23px;
+  }
+
+  .marketplace-overlay {
+    align-items: flex-start;
+    padding: 15px;
+  }
+
+  .treasure-modal {
+    grid-template-columns: 1fr;
+    margin: auto 0;
+  }
+
+  .treasure-modal > img {
+    height: 220px;
+    min-height: 0;
+  }
+
+  .treasure-modal-info {
+    padding: 22px;
+  }
+
+  .enquiry-modal {
+    margin: auto 0;
+    padding: 27px 22px;
+  }
+}
+/* Marketplace heading colour fix */
+
+.marketplace-page .marketplace-hero h1 {
+  color: #294a38 !important;
+}
+
+.marketplace-page .marketplace-hero h1 span {
+  color: #ae8049 !important;
+}
+
+.marketplace-page .marketplace-heading h2,
+.marketplace-page .artisan-banner h2,
+.marketplace-page .treasure-info h3,
+.marketplace-page .treasure-modal-info h2,
+.marketplace-page .enquiry-modal h2 {
+  color: #294a38 !important;
+}

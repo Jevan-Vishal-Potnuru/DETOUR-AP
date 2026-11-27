@@ -1,0 +1,666 @@
+
+/* ===================================
+   DETOUR SMART ROUTE DISCOVERY
+=================================== */
+
+.route-page {
+  min-height: 100vh;
+  padding: 65px 8%;
+  background: #faf9f5;
+  color: #294a38;
+}
+
+/* HERO */
+
+.route-hero {
+  max-width: 800px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.route-eyebrow {
+  color: #ae8049;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.route-hero h1 {
+  margin: 16px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 5vw, 55px);
+  line-height: 1.2;
+}
+
+.route-hero h1 span {
+  color: #ae8049;
+  font-style: italic;
+}
+
+.route-hero p {
+  max-width: 600px;
+  margin: auto;
+  color: #777e73;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* JOURNEY SELECTOR */
+
+.journey-selector {
+  margin-bottom: 25px;
+  padding: 25px;
+  border: 1px solid #e6e4da;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.journey-selector-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.journey-selector-heading h2 {
+  margin-top: 7px;
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+}
+
+.journey-selector-heading > svg {
+  color: #ae8049;
+}
+
+.journey-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.journey-option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 15px 12px;
+  border: 1px solid #e7e5dc;
+  border-radius: 7px;
+  background: #faf9f5;
+  color: #294a38;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.journey-option:hover,
+.journey-option.active {
+  border-color: #294a38;
+  background: #eef2eb;
+}
+
+.journey-option-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e4ebdf;
+  color: #315d45;
+}
+
+.journey-option-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.journey-option-text strong {
+  font-size: 11px;
+}
+
+.journey-option-text small {
+  color: #81877d;
+  font-size: 10px;
+}
+
+.journey-option > svg {
+  flex-shrink: 0;
+  color: #ae8049;
+}
+
+/* JOURNEY OVERVIEW */
+
+.journey-overview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin: 30px 0;
+  padding: 22px;
+  border: 1px solid #e7e5dc;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.journey-point {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.journey-point-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: #e9f0e7;
+  color: #315d45;
+}
+
+.journey-point-icon.destination {
+  background: #f4ebdc;
+  color: #ae8049;
+}
+
+.journey-point > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.journey-point small {
+  color: #93958a;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.journey-point strong {
+  font-size: 13px;
+}
+
+.journey-connector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ae8049;
+}
+
+.journey-connector span {
+  width: 35px;
+  height: 1px;
+  background: #d7d6ca;
+}
+
+/* ROUTE DESCRIPTION */
+
+.route-description {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 25px 0 40px;
+  padding: 18px;
+  border-left: 3px solid #ae8049;
+  border-radius: 5px;
+  background: #f1f0e8;
+}
+
+.route-description-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e4e9dd;
+  color: #315d45;
+}
+
+.route-description strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+}
+
+.route-description p {
+  margin-top: 5px;
+  color: #777e73;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* SECTION HEADING */
+
+.route-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.route-section-heading h2 {
+  margin-top: 8px;
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+}
+
+.route-stop-count {
+  color: #85887e;
+  font-size: 11px;
+}
+
+/* FILTERS */
+
+.route-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.route-filters button {
+  padding: 9px 16px;
+  border: 1px solid #e4e3d9;
+  border-radius: 25px;
+  background: #ffffff;
+  color: #657065;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.route-filters button:hover,
+.route-filters button.active {
+  border-color: #294a38;
+  background: #294a38;
+  color: #ffffff;
+}
+
+/* MAP AND LIST */
+
+.route-map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(270px, .9fr);
+  gap: 18px;
+}
+
+.route-map-container {
+  position: relative;
+  min-width: 0;
+  height: 510px;
+  overflow: hidden;
+  border: 1px solid #e3e2d9;
+  border-radius: 9px;
+  background: #e8eee6;
+}
+
+.route-map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.route-map-label {
+  position: absolute;
+  z-index: 500;
+  bottom: 14px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: calc(100% - 28px);
+  padding: 10px 12px;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #294a38;
+  box-shadow: 0 2px 10px #00000018;
+  font-size: 10px;
+  pointer-events: none;
+}
+
+/* STOP LIST */
+
+.route-stop-list {
+  height: 510px;
+  overflow-y: auto;
+  padding: 19px;
+  border: 1px solid #e4e3d9;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.route-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 17px;
+}
+
+.route-list-heading h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+}
+
+.route-list-heading > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #e9f0e7;
+  color: #315d45;
+  font-size: 10px;
+}
+
+/* SEARCH */
+
+.route-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 15px;
+  padding: 0 12px;
+  border: 1px solid #e6e4da;
+  border-radius: 5px;
+  color: #879083;
+}
+
+.route-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #294a38;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+/* STOP CARDS */
+
+.route-stop-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  margin-bottom: 9px;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: #faf9f5;
+  color: #294a38;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.route-stop-card:hover,
+.route-stop-card.selected {
+  border-color: #a9b8a8;
+  background: #eef2eb;
+}
+
+.route-stop-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e5ebdf;
+  color: #315d45;
+}
+
+.route-stop-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.route-stop-content strong {
+  font-size: 12px;
+}
+
+.route-stop-content small {
+  color: #83877d;
+  font-size: 10px;
+}
+
+.route-stop-content > span {
+  color: #ae8049;
+  font-size: 10px;
+}
+
+.route-stop-card > svg {
+  flex-shrink: 0;
+  color: #879184;
+}
+
+/* EMPTY STATE */
+
+.route-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 35px 10px;
+  color: #858b80;
+  font-size: 12px;
+}
+
+.route-empty button {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 5px;
+  background: #294a38;
+  color: white;
+  cursor: pointer;
+}
+
+/* SELECTED STOP */
+
+.route-selected-detail {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-top: 25px;
+  padding: 25px;
+  border: 1px solid #e5e3d9;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.route-selected-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #e9f0e7;
+  color: #315d45;
+}
+
+.route-selected-detail h2 {
+  margin: 8px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+}
+
+.route-selected-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: #ae8049;
+  font-size: 11px;
+}
+
+.route-selected-detail p:not(.route-selected-location) {
+  color: #747c70;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.route-selected-detail small {
+  display: block;
+  margin-top: 13px;
+  color: #96978d;
+  font-size: 10px;
+}
+
+.route-selected-close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  border: none;
+  background: transparent;
+  color: #718071;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* BOTTOM BANNER */
+
+.route-bottom-banner {
+  margin-top: 60px;
+  padding: 45px 25px;
+  border-radius: 9px;
+  background: #294a38;
+  color: #ffffff;
+  text-align: center;
+}
+
+.route-bottom-banner h2 {
+  max-width: 650px;
+  margin: 13px auto;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(25px, 4vw, 36px);
+}
+
+.route-bottom-banner p {
+  max-width: 550px;
+  margin: auto;
+  color: #d1d9d0;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+  .journey-options {
+    grid-template-columns: 1fr;
+  }
+
+  .route-map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .route-stop-list {
+    height: auto;
+    max-height: 430px;
+  }
+}
+
+@media (max-width: 600px) {
+  .route-page {
+    padding: 45px 5%;
+  }
+
+  .journey-selector {
+    padding: 17px;
+  }
+
+  .journey-overview {
+    gap: 12px;
+    padding: 15px 10px;
+  }
+
+  .journey-point {
+    gap: 7px;
+  }
+
+  .journey-point-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .journey-point strong {
+    font-size: 10px;
+  }
+
+  .journey-point small {
+    font-size: 8px;
+  }
+
+  .journey-connector {
+    gap: 4px;
+  }
+
+  .journey-connector span {
+    width: 10px;
+  }
+
+  .route-section-heading h2 {
+    font-size: 24px;
+  }
+
+  .route-map-container {
+    height: 390px;
+  }
+
+  .route-selected-detail {
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .route-selected-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .route-selected-detail h2 {
+    font-size: 22px;
+  }
+
+  .route-bottom-banner {
+    padding: 35px 18px;
+  }
+}
+/* =====================================
+   DETOUR HEADING COLOUR FIX
+===================================== */
+
+/* Main hero heading */
+.route-page .route-hero h1 {
+  color: #294a38 !important;
+}
+
+/* Gold highlighted text */
+.route-page .route-hero h1 span {
+  color: #ae8049 !important;
+}
+
+/* Other section headings */
+.route-page .journey-selector-heading h2,
+.route-page .route-section-heading h2,
+.route-page .route-list-heading h3,
+.route-page .route-selected-detail h2 {
+  color: #294a38 !important;
+}
